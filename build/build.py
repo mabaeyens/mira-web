@@ -115,8 +115,8 @@ META["vera"] = app_meta("vera", "#17787D",
     ("Vera: a native Markdown editor for your git repos", "A native iPhone, iPad and Mac app for the Markdown in your git repos and iCloud Drive. Free and open source."),
     ("Vera: un editor nativo de Markdown para tus repos git", "Una app nativa para iPhone, iPad y Mac para el Markdown de tus repos git y tu iCloud Drive. Gratis y de código abierto."))
 META["aura"] = app_meta("aura", "#1F66B8",
-    ("Aura: Spain's weather on every screen you own", "A weather app for Spain on AEMET open data: iPhone, iPad, Apple Watch and Android. No backend, no account, no telemetry."),
-    ("Aura: el tiempo en España en todas tus pantallas", "Una app del tiempo para España con datos abiertos de AEMET: iPhone, iPad, Apple Watch y Android. Sin servidores, sin cuenta, sin telemetría."))
+    ("Aura: Spain's weather on every screen you own", "A weather app for Spain on AEMET open data: iPhone, iPad and Apple Watch, with Android in closed testing. No backend, no account, no telemetry."),
+    ("Aura: el tiempo en España en todas tus pantallas", "Una app del tiempo para España con datos abiertos de AEMET: iPhone, iPad y Apple Watch, con Android en pruebas cerradas. Sin servidores, sin cuenta, sin telemetría."))
 META["aura-pebble"] = app_meta("aura", "#1F66B8",
     ("Aura on Pebble: weather watchfaces and watchapps", "Aura Essential, Aura LCD, Aura Sky Weather and Aura Cityscape Weather for the Pebble Time 2. Free and open source."),
     ("Aura en Pebble: esferas y watchapps del tiempo", "Aura Essential, Aura LCD, Aura Sky Weather y Aura Cityscape Weather para el Pebble Time 2. Gratis y de código abierto."))
