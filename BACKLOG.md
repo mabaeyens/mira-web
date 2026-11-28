@@ -18,6 +18,9 @@
 - **Vera Mac button:** it points at the v1.4.0 beta release page and is labeled beta. When Vera 1.4.0 goes stable, switch it back to `/releases/latest` and drop the label. Each new beta needs the link moved to its release page.
 
 ## Done (one-liners; full detail in git history)
+- [2026-11-28] Public CV: `build/cv.py` reads `linkedin-content/cv/cv_public_{en,es}.md` (never the private one-page CV); both PDFs regenerated (2 A4 pages each), unbacked claims removed from About EN and ES (productionized, 99%, 47 countries, 60 workshops, fluent, 2022 certs, HF score).
+- [2026-11-28] About: Skills, Always learning and About lede aligned with the CV and LinkedIn profile (AI-assisted building framing, Selling row, French, "Qlik products since 2009", Vera on the App Store and in active development).
+- [2026-11-28] Aura privacy (web EN and ES, and `aura-apps/PRIVACY.md`): iCloud sync claim dropped (no iCloud code), local notifications added, Open-Meteo and tips added to the repo file.
 - [2026-11-25] Vera Mac beta button moved to the v1.4.0 release page (EN and ES, Vera and support pages).
 - [2026-11-24] Product page heroes (Mira, Vera, Aura): the eyebrow starts at the same height whatever the title wraps to (`.ph1` reserves three lines; title width 17.5em, balanced wrapping). Checked in headless Chrome and the user's Safari.
 - [2026-11-24] Sky: the Mira star sits behind the clouds and birds; clouds and birds have a soft fill (clouds blue, birds one backing shape spanning both wings), tuned for light and dark.
@@ -50,6 +53,7 @@
 - [2026-06-14] Promoted the "field-manual" redesign live; replaced the Tailwind CDN with a vendored/purged `assets/tailwind.css`; responsive mobile/tablet fixes; hero panel replays four real Mira conversations (thinking / sources / RAG / code, live tok/s, reduced-motion safe).
 
 ## Notes
+- The CV PDFs and About text come from `~/Projects/linkedin-content/cv/cv_public_*.md`; edit the source text there, then run `python3 build/cv.py` and `python3 build/build.py`. The old PDFs with the old claims remain in git history on the public repo; history was not rewritten.
 
 - Commits carry no `Co-Authored-By` or other attribution line (the global `attribution` setting is now blank).
 - The `build/` sources are the truth: edit `build/src` and `build/partials`, then run `python3 build/build.py`. The CSS in `assets/` is edited directly, and the rebuild rehashes the asset URLs on every page, so a CSS change touches about 50 files.
