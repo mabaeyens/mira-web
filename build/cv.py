@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the CV PDFs (EN, ES) from the markdown CVs kept in Proton Drive.
+"""Build the CV PDFs (EN, ES) from the public CV markdown kept in linkedin-content.
 
 Usage: python3 build/cv.py
 Output: assets/cv/miguel-baeyens-cv-en.pdf and -es.pdf
@@ -9,10 +9,10 @@ lines are dropped, and em/en dashes are rewritten (house rule: no dashes in auth
 """
 import html, os, re, subprocess, tempfile
 
-SRC = os.path.expanduser("~/Library/CloudStorage/ProtonDrive-miguel.angel@baeyens.es-folder/Lumo/")
+SRC = os.path.expanduser("~/Projects/linkedin-content/cv/")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-FILES = {"en": "CV externo — Analytics & AI.md", "es": "CV en español — Analítica e IA.md"}
+FILES = {"en": "cv_public_en.md", "es": "cv_public_es.md"}   # never cv_onepage_en.md (private)
 RANGE = {"en": "to", "es": "a"}
 DROP_H = re.compile(r"^##\s+(Availability|Disponibilidad)\b", re.I)
 
@@ -71,7 +71,7 @@ def convert(md, lang):
             out.append(f"<li>{inline(s[2:])}</li>")
         elif n_h1 == 1 and re.fullmatch(r"\*\*[^*]+\*\*", s) and "role" not in "".join(out[-1:]):
             out.append(f'<p class="role">{inline(s[2:-2])}</p>')
-        elif "@" in s and "|" in s:
+        elif "linkedin.com" in s and "|" in s:
             parts = [p.strip() for p in s.split("|")]
             parts = [p for p in parts if not re.match(r"^\+?[\d\s]{9,}$", p)]   # drop the phone number
             out.append('<p class="contact">' + " · ".join(inline(p) for p in parts) + "</p>")
@@ -85,6 +85,8 @@ def convert(md, lang):
 def main():
     os.makedirs(os.path.join(ROOT, "assets/cv"), exist_ok=True)
     for lang, name in FILES.items():
+        if not os.path.exists(SRC + name):
+            print("skipped", lang, "(no", name + ")"); continue
         md = open(SRC + name, encoding="utf-8").read()
         body = convert(md, lang)
         doc = f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>Miguel Angel Baeyens de Arce, CV</title><style>{CSS}</style><body>{body}</body></html>'
