@@ -243,9 +243,7 @@ def head(key, lang):
 {THEME_JS}
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{av('fonts.css')}">
 <link rel="stylesheet" href="{av(m['css'])}">{extra}
 <link rel="stylesheet" href="{av('dark.css')}">
 </head>"""

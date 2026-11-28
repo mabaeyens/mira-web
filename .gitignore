@@ -16,3 +16,6 @@ notes/
 
 # Local Claude Code session settings
 .claude/
+
+# Backlog stays local: it would otherwise be served at askmira.es/BACKLOG.md
+BACKLOG.md
