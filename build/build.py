@@ -118,8 +118,8 @@ META["aura"] = app_meta("aura", "#1F66B8",
     ("Aura: Spain's weather on every screen you own", "A weather app for Spain on AEMET open data: iPhone, iPad and Apple Watch, with Android in closed testing. No backend, no account, no telemetry."),
     ("Aura: el tiempo en España en todas tus pantallas", "Una app del tiempo para España con datos abiertos de AEMET: iPhone, iPad y Apple Watch, con Android en pruebas cerradas. Sin servidores, sin cuenta, sin telemetría."))
 META["aura-pebble"] = app_meta("aura", "#1F66B8",
-    ("Aura on Pebble: weather watchfaces and watchapps", "Aura Essential, Aura LCD, Aura Sky Weather and Aura Cityscape Weather for the Pebble Time 2. Free and open source."),
-    ("Aura en Pebble: esferas y watchapps del tiempo", "Aura Essential, Aura LCD, Aura Sky Weather y Aura Cityscape Weather para el Pebble Time 2. Gratis y de código abierto."))
+    ("Aura on Pebble: weather watchfaces and watchapps", "Aura Essential, Aura LCD, Aura Pixel, Aura Sky Weather and Aura Cityscape Weather for the Pebble Time 2. Free."),
+    ("Aura en Pebble: esferas y watchapps del tiempo", "Aura Essential, Aura LCD, Aura Pixel, Aura Sky Weather y Aura Cityscape Weather para el Pebble Time 2. Gratis."))
 
 for _app, _acc, _name in (("mira", "#9A6A12", "Mira"), ("vera", "#17787D", "Vera"), ("aura", "#1F66B8", "Aura")):
     META[_app + "-privacy"] = app_meta(_app, _acc,
