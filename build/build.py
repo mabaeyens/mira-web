@@ -115,8 +115,8 @@ META["vera"] = app_meta("vera", "#17787D",
     ("Vera: a native Markdown editor for your git repos", "A native iPhone, iPad and Mac app for the Markdown in your git repos and iCloud Drive. Free and open source."),
     ("Vera: un editor nativo de Markdown para tus repos git", "Una app nativa para iPhone, iPad y Mac para el Markdown de tus repos git y tu iCloud Drive. Gratis y de código abierto."))
 META["aura"] = app_meta("aura", "#1F66B8",
-    ("Aura: Spain's weather on every screen you own", "A weather app for Spain on AEMET open data: iPhone, iPad and Apple Watch, with Android in closed testing. No backend, no account, no telemetry."),
-    ("Aura: el tiempo en España en todas tus pantallas", "Una app del tiempo para España con datos abiertos de AEMET: iPhone, iPad y Apple Watch, con Android en pruebas cerradas. Sin servidores, sin cuenta, sin telemetría."))
+    ("Aura: Spain's weather on every screen you own", "A weather app for Spain on AEMET open data: iPhone, iPad and Apple Watch, with Android looking for testers. No backend, no account, no telemetry."),
+    ("Aura: el tiempo en España en todas tus pantallas", "Una app del tiempo para España con datos abiertos de AEMET: iPhone, iPad y Apple Watch, con Android buscando testers. Sin servidores, sin cuenta, sin telemetría."))
 META["aura-pebble"] = app_meta("aura", "#1F66B8",
     ("Aura on Pebble: weather watchfaces and watchapps", "Aura Essential, Aura LCD, Aura Pixel, Aura Sky Weather and Aura Cityscape Weather for the Pebble Time 2. Free."),
     ("Aura en Pebble: esferas y watchapps del tiempo", "Aura Essential, Aura LCD, Aura Pixel, Aura Sky Weather y Aura Cityscape Weather para el Pebble Time 2. Gratis."))
@@ -314,8 +314,47 @@ def out_path(path):
     return os.path.join(ROOT, path.lstrip("/"), "index.html")
 
 
+LLMS_INTRO = """# askmira.es
+
+> I build small, finished apps for the hardware you already own: Mira, an AI assistant whose models run on your Mac; Vera, a Markdown editor for git repos; and Aura, a weather app for Spain. No accounts and no server of mine in the middle.
+
+Links below are to the English pages. Every page also exists in Spanish, starting at https://askmira.es/es/.
+"""
+LLMS_SECTIONS = [
+    ("Apps", ["mira", "vera", "aura", "aura-pebble"]),
+    ("Writing", ["writing"] + [k for k in PAGES if k.startswith(("post-", "article-"))]),
+    ("About", ["about"]),
+    ("Optional", [k for k in PAGES if k.endswith(("-privacy", "-support"))]),
+]
+
+
+def write_root(name, text):
+    with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
+        f.write(text)
+    return name
+
+
+def discovery(pages):
+    """sitemap.xml, robots.txt and llms.txt, all from the same page list as the site."""
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for key, lang in pages:
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url(key, l)}"/>'
+                       for k, l in pages if k == key)
+        xml.append(f"<url><loc>{SITE}{url(key, lang)}</loc>{alts}</url>")
+    xml.append("</urlset>")
+    llms = [LLMS_INTRO]
+    for heading, keys in LLMS_SECTIONS:
+        llms.append(f"## {heading}\n")
+        llms += [f"- [{META[k]['en'][0]}]({SITE}{url(k, 'en')}): {META[k]['en'][1]}" for k in keys if (k, "en") in pages]
+        llms.append("")
+    return [write_root("sitemap.xml", "\n".join(xml) + "\n"),
+            write_root("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"),
+            write_root("llms.txt", "\n".join(llms))]
+
+
 def main():
-    built = []
+    built, pages = [], []
     for key in PAGES:
         if key not in META:
             continue
@@ -327,6 +366,8 @@ def main():
             with open(dest, "w", encoding="utf-8") as f:
                 f.write(render(key, lang))
             built.append(os.path.relpath(dest, ROOT))
+            pages.append((key, lang))
+    built += discovery(pages)
     print("\n".join(built))
 
 

@@ -1,0 +1,42 @@
+# askmira.es
+
+> I build small, finished apps for the hardware you already own: Mira, an AI assistant whose models run on your Mac; Vera, a Markdown editor for git repos; and Aura, a weather app for Spain. No accounts and no server of mine in the middle.
+
+Links below are to the English pages. Every page also exists in Spanish, starting at https://askmira.es/es/.
+
+## Apps
+
+- [Mira: a local AI assistant for Mac, iPhone and iPad](https://askmira.es/mira/): A finished AI assistant for Mac, iPhone and iPad. The Mac runs the models and your phone connects to it over your own private network. No cloud, no accounts.
+- [Vera: a native Markdown editor for your git repos](https://askmira.es/vera/): A native iPhone, iPad and Mac app for the Markdown in your git repos and iCloud Drive. Free and open source.
+- [Aura: Spain's weather on every screen you own](https://askmira.es/aura/): A weather app for Spain on AEMET open data: iPhone, iPad and Apple Watch, with Android looking for testers. No backend, no account, no telemetry.
+- [Aura on Pebble: weather watchfaces and watchapps](https://askmira.es/aura/pebble/): Aura Essential, Aura LCD, Aura Pixel, Aura Sky Weather and Aura Cityscape Weather for the Pebble Time 2. Free.
+
+## Writing
+
+- [Writing](https://askmira.es/writing/): Posts I first wrote on LinkedIn, in Spanish, with no feed and no character limit.
+- [MCP server for on-prem Qlik Sense](https://askmira.es/writing/mcp-qlik/): I built my own MCP server so an LLM can help me with Qlik Sense: reading is free, and any change needs my approval first.
+- [When does AI come to Qlik Sense on Windows? Today.](https://askmira.es/writing/anthropic-extension/): It is still impossible to reproduce on-prem what the cloud does with its compute, but I spent months making it work somehow and today I am publishing the result.
+- [Making a small Mac keep up with a big AI](https://askmira.es/writing/small-mac-fast-ai/): Mira is a private AI assistant that runs entirely on one Mac. Over the holidays I tried to make it faster without making it dumber.
+- [Chasing 80 tok/s](https://askmira.es/writing/chasing-80-tokens/): A field guide to native multi-token prediction on a mixture-of-experts model, and an honest ledger of where the speed is still hiding.
+- [I am programming again after 18 years](https://askmira.es/writing/programar/): My first program was in BASIC in the late 80s, and Claude Code finally got me back to programming after years away.
+- [My data is public!](https://askmira.es/writing/datos/): I keep hearing "my data cannot leave here", and it is almost never true: your email, contracts and sales team already live on someone else's servers.
+- [Strawberries and AI: the r's in strawberry](https://askmira.es/writing/strawberry/): How many R's are there in "strawberry"? Most LLMs got it wrong, and the AI is doing exactly what it was designed to do.
+- [AI is not new. It is just new for everyone at once](https://askmira.es/writing/kasparov/): When Deep Blue beat Kasparov in 1997 I found it inevitable, and almost thirty years later the conversation about AI has barely changed.
+- [Many on-prem customers ask me the same thing: "When does AI come to Qlik Sense on Windows?"](https://askmira.es/writing/qlik-llm/): The short answer: it is not coming, not like in Cloud, because the compute it requires is impossible to reproduce on-prem.
+- [Promises and results](https://askmira.es/writing/promesas/): In Q1 2026 tech laid off 80,000 people citing AI, yet most AI projects still fail to deliver the promised return.
+- [The models are not the problem](https://askmira.es/writing/modelos/): The model is the starting point, not the destination: what decides whether something works is the ecosystem you build around it.
+- [Tools](https://askmira.es/writing/herramientas/): Mira is the local AI I build on top of a model: web search, RAG, a web interface and mobile access, so my data never leaves my laptop.
+- [A few weeks ago I named my project: Mira](https://askmira.es/writing/mira-launch/): Mira is my vision of running your own local AI on your own hardware, with full control of the environment, open and free.
+
+## About
+
+- [About and CV](https://askmira.es/about/): Principal Solutions Architect at Qlik in Madrid. The apps I build, my experience, and what I'm learning.
+
+## Optional
+
+- [Mira: privacy policy](https://askmira.es/mira/privacy/): The Mira privacy policy.
+- [Mira: help and support](https://askmira.es/mira/support/): Help and support for Mira.
+- [Vera: privacy policy](https://askmira.es/vera/privacy/): The Vera privacy policy.
+- [Vera: help and support](https://askmira.es/vera/support/): Help and support for Vera.
+- [Aura: privacy policy](https://askmira.es/aura/privacy/): The Aura privacy policy.
+- [Aura: help and support](https://askmira.es/aura/support/): Help and support for Aura.
