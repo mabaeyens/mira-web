@@ -89,7 +89,7 @@ META["post-programar"] = {
 }
 
 META["post-datos"] = dict(META["post-programar"], en=('My data is public!', 'I keep hearing "my data cannot leave here", and it is almost never true: your email, contracts and sales team already live on someone else\'s servers.'), es=('¡Mis datos son públicos!', 'Hay una frase que escucho mucho: "es que mis datos no pueden salir de aquí".'))
-META["post-strawberry"] = dict(META["post-programar"], en=("Strawberries and AI: the r's in strawberry", 'How many R\'s are there in "strawberry"? Most LLMs got it wrong, and the AI is doing exactly what it was designed to do.'), es=('Las fresas y la IA: las r en strawberry', '¿Cuántas R hay en "strawberry"?'))
+META["post-strawberry"] = dict(META["post-programar"], en=("Strawberries and AI: the r's in strawberry", 'How many R\'s are there in "strawberry"? Most LLMs got it wrong, and the AI is doing exactly what it was designed to do.'), es=('Las fresas y la IA: las r en strawberry', '¿Cuántas R hay en "strawberry"? La mayoría de los LLM se equivocaban, y la IA hace justo aquello para lo que se diseñó.'))
 META["post-kasparov"] = dict(META["post-programar"], en=('AI is not new. It is just new for everyone at once', 'When Deep Blue beat Kasparov in 1997 I found it inevitable, and almost thirty years later the conversation about AI has barely changed.'), es=('La IA no es nueva. Solo es nueva para todos a la vez', 'En mayo de 1997, Deep Blue venció a Kasparov. Un evento fascinante. Recorté la noticia y la pegué en la portada del Manual de Referencia de C++ de McGraw-H'))
 META["post-qlik-llm"] = dict(META["post-programar"], en=('Many on-prem customers ask me the same thing: "When does AI come to Qlik Sense on Windows?"', 'The short answer: it is not coming, not like in Cloud, because the compute it requires is impossible to reproduce on-prem.'), es=('Muchos clientes on-prem me preguntan lo mismo: "¿Cuándo llega la IA a Qlik Sense on Windows?"', 'La respuesta corta: no va a llegar. No como en Cloud. La capacidad de cómputo que requiere es imposible de reproducir on-prem.'))
 META["post-promesas"] = dict(META["post-programar"], en=('Promises and results', 'In Q1 2026 tech laid off 80,000 people citing AI, yet most AI projects still fail to deliver the promised return.'), es=('Promesas y resultados', 'En el primer trimestre de 2026, el sector tecnológico dejó en la calle a 80.000 personas, principalmente en EEUU. La razón oficial, en la mayoría de los ca'))
@@ -121,13 +121,28 @@ META["aura-pebble"] = app_meta("aura", "#1F66B8",
     ("Aura on Pebble: weather watchfaces and watchapps", "Aura Essential, Aura LCD, Aura Pixel, Aura Sky Weather and Aura Cityscape Weather for the Pebble Time 2. Free."),
     ("Aura en Pebble: esferas y watchapps del tiempo", "Aura Essential, Aura LCD, Aura Pixel, Aura Sky Weather y Aura Cityscape Weather para el Pebble Time 2. Gratis."))
 
+_LEGAL = {
+    "mira": (("What Mira stores, what leaves your Mac and which outside services it talks to, in plain words.",
+              "Qué guarda Mira, qué sale de tu Mac y con qué servicios externos habla, en lenguaje llano."),
+             ("Help with Mira for Mac, iPhone and iPad: email me or open a discussion on GitHub.",
+              "Ayuda con Mira para Mac, iPhone y iPad: escríbeme un correo o abre una discusión en GitHub.")),
+    "vera": (("What Vera stores, where your GitHub token lives and when the app uses the network.",
+              "Qué guarda Vera, dónde vive tu token de GitHub y cuándo usa la red la app."),
+             ("Help with Vera for iPhone, iPad and Mac: email me or open an issue on GitHub.",
+              "Ayuda con Vera para iPhone, iPad y Mac: escríbeme un correo o abre una incidencia en GitHub.")),
+    "aura": (("What Aura sends, to which weather and news services, and what stays on your device.",
+              "Qué envía Aura, a qué servicios del tiempo y de noticias, y qué se queda en tu dispositivo."),
+             ("Help with Aura: email me, get your free AEMET key and read the common questions.",
+              "Ayuda con Aura: escríbeme, consigue tu clave gratuita de AEMET y mira las preguntas frecuentes.")),
+}
 for _app, _acc, _name in (("mira", "#9A6A12", "Mira"), ("vera", "#17787D", "Vera"), ("aura", "#1F66B8", "Aura")):
+    (_pe, _ps), (_se, _ss) = _LEGAL[_app]
     META[_app + "-privacy"] = app_meta(_app, _acc,
-        (f"{_name}: privacy policy", f"The {_name} privacy policy."),
-        (f"{_name}: política de privacidad", f"La política de privacidad de {_name}."))
+        (f"{_name}: privacy policy", _pe),
+        (f"{_name}: política de privacidad", _ps))
     META[_app + "-support"] = app_meta(_app, _acc,
-        (f"{_name}: help and support", f"Help and support for {_name}."),
-        (f"{_name}: ayuda y soporte", f"Ayuda y soporte para {_name}."))
+        (f"{_name}: help and support", _se),
+        (f"{_name}: ayuda y soporte", _ss))
     for _k in (_app + "-privacy", _app + "-support"):
         META[_k]["current"] = None
 

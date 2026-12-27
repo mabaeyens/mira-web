@@ -374,7 +374,7 @@
           <g class="s-verify">
             <circle cx="296" cy="146" r="7"/><circle cx="318" cy="146" r="7"/><circle cx="340" cy="146" r="7"/>
           </g>
-          <text x="380" y="150" class="glyph-m" font-size="11">~11 experts (1.25&ndash;1.42&times;)</text>
+          <text x="380" y="150" class="glyph-m" font-size="11">~11 experts (1.25-1.42&times;)</text>
 
           <!-- M=4 -->
           <text x="60" y="230" class="glyph" font-weight="600">M=4</text>
@@ -392,7 +392,7 @@
         <text x="20" y="284" class="glyph-lab" font-size="11">dense matmuls: flat &middot; expert gather: the one cost that scales with the chain</text>
       </svg>
       </div>
-      <figcaption><b>The MoE tax.</b> Each verified token routes to its own 8 of 256 experts. The distinct experts across the whole verify batch (the <span class="chip draft">union</span>) grows with <span class="mono">M</span>, so the expert gather is the one term that scales with chain length. MoESD (<a class="cite mono" href="#ref-moesd">2505.19645</a>) measures this union at <span class="mono">1.25&ndash;1.42&times;</span> the single-token set for batch-1 speculation. That ratio is the honest ceiling on how much a MoE can gain here.</figcaption>
+      <figcaption><b>The MoE tax.</b> Each verified token routes to its own 8 of 256 experts. The distinct experts across the whole verify batch (the <span class="chip draft">union</span>) grows with <span class="mono">M</span>, so the expert gather is the one term that scales with chain length. MoESD (<a class="cite mono" href="#ref-moesd">2505.19645</a>) measures this union at <span class="mono">1.25-1.42&times;</span> the single-token set for batch-1 speculation. That ratio is the honest ceiling on how much a MoE can gain here.</figcaption>
     </figure>
   </div>
 
@@ -474,7 +474,7 @@
     <div class="triad">
       <div class="band core"><div class="btag">Core idea</div><div class="txt">Everything downstream is shaped by two facts: routing cost scales with the chain (section 02), and linear-layer state does not branch (section 06).</div></div>
       <div class="band mech"><div class="btag">The numbers that matter</div><div class="txt">256 experts, 8 active per token. Hidden <code>2048</code>, vocab <code>248320</code>, head_dim <code>256</code>. 4-bit weights at group size 64. The <code>248320</code> vocab is the specific number the winning lever exploits.</div></div>
-      <div class="band meas"><div class="btag">Measured</div><div class="readout">stock MoE decode <b>59.5 t/s</b> &rarr; native dense MTP reaches <b>1.70&ndash;1.91&times;</b>; MoE MTP is the hard case this page is about</div></div>
+      <div class="band meas"><div class="btag">Measured</div><div class="readout">stock MoE decode <b>59.5 t/s</b> &rarr; native dense MTP reaches <b>1.70-1.91&times;</b>; MoE MTP is the hard case this page is about</div></div>
     </div>
   </div>
 </section>
@@ -508,13 +508,13 @@
         <!-- x ticks -->
         <g class="glyph-m" font-size="11" text-anchor="middle">
           <text x="110" y="248">0 park</text><text x="195" y="248">1</text>
-          <text x="280" y="248">2&ndash;3</text><text x="430" y="248">4</text><text x="540" y="248">5</text>
+          <text x="280" y="248">2-3</text><text x="430" y="248">4</text><text x="540" y="248">5</text>
         </g>
         <!-- annotations -->
         <text x="470" y="150" class="glyph-m" font-size="10.5">deeper: +cost, &minus;accept</text>
       </svg>
       </div>
-      <figcaption><b>The score hump.</b> The controller measures rather than assumes the peak. On this MoE it lands at depth 2&ndash;3; section 05 shows a measured attempt to push it to 4 that <em>lowered</em> throughput, exactly the falling right shoulder of this curve.</figcaption>
+      <figcaption><b>The score hump.</b> The controller measures rather than assumes the peak. On this MoE it lands at depth 2-3; section 05 shows a measured attempt to push it to 4 that <em>lowered</em> throughput, exactly the falling right shoulder of this curve.</figcaption>
     </figure>
   </div>
 </section>
@@ -654,7 +654,7 @@
       </tbody>
     </table>
     </div>
-    <p style="font-size:14px;color:var(--ink-2);margin-top:14px">Note the run-to-run spread from thermals: <span class="mono">131072</span> gave <span class="mono">[76.5, 70.7]</span> in one session and <span class="mono">[76.8, 75.2]</span> in another. The honest read of the whole lever is <span class="mono">+4 to +7%</span>, landing native MTP at <span class="mono">~74&ndash;76 t/s</span>, which is omlx parity, not yet 80.</p>
+    <p style="font-size:14px;color:var(--ink-2);margin-top:14px">Note the run-to-run spread from thermals: <span class="mono">131072</span> gave <span class="mono">[76.5, 70.7]</span> in one session and <span class="mono">[76.8, 75.2]</span> in another. The honest read of the whole lever is <span class="mono">+4 to +7%</span>, landing native MTP at <span class="mono">~74-76 t/s</span>, which is omlx parity, not yet 80.</p>
   </div>
 
   <!-- frequency-remap arc -->
@@ -989,12 +989,12 @@
   <div class="ledger">
     <div class="lev">
       <h4>Bounded penalty context</h4>
-      <p class="why">Every cycle marshals the <em>full</em> token history to replay the repetition penalty, but the penalty only reads the last 64 tokens. A host-only probe measured the waste: <span class="mono">3.3&nbsp;ms/cycle</span> at 64k context, and bounding it to the window is byte-identical. That is ~<span class="mono">10%</span> decode at 64k (2&ndash;5% at 16&ndash;32k), paid only at long context , exactly the served regime every headline skipped.</p>
+      <p class="why">Every cycle marshals the <em>full</em> token history to replay the repetition penalty, but the penalty only reads the last 64 tokens. A host-only probe measured the waste: <span class="mono">3.3&nbsp;ms/cycle</span> at 64k context, and bounding it to the window is byte-identical. That is ~<span class="mono">10%</span> decode at 64k (2-5% at 16-32k), paid only at long context , exactly the served regime every headline skipped.</p>
       <div class="meta"><span class="pill open">measured &middot; promising</span><span class="chip good">~10% @64k</span><span class="chip">lossless</span></div>
     </div>
     <div class="lev">
       <h4>Expert-gather coalescing , measured</h4>
-      <p class="why">MLX sorts the MoE expert gather only at <span class="mono">&ge;64</span> routed indices; a single-stream verify batch routes <span class="mono">4&times;8=32</span>, so it runs <em>unsorted</em> and an expert two verified tokens share is read twice. I measured the overlap live: <span class="mono">20.6</span> distinct of 32 (~36% reuse). Forcing the sort on is <b>bit-identical</b> (|&Delta;|&thinsp;=&thinsp;0) and the win <em>scales with reuse</em> , the coalescing signature. A resident A/B then streamed the verify forward through 8&ndash;32 <em>distinct</em> cold layers (a 14&nbsp;GB working set, cache-defeating) and the speedup held rock-steady at <b>on/off&nbsp;<span class="mono">0.80</span></b> , ~20% off every MoE forward, not decaying with scale. Those forwards are <span class="mono">55%</span> of the cycle, so it projected to +12% end-to-end. The resident full-model A/B then settled it: 36 paired-interleaved reps with the model fully resident gave <b>+4.6% end-to-end, 76 &rarr; ~79.5</b> , ON faster in 36/36 pairs, byte-identical output, accept unchanged. Real and free, but a third of the projection: MoE is a smaller share of the cycle than 55% once the whole stack is resident, so this trims rather than clears 80. The fix is a threshold, not a kernel: sort at <span class="mono">&ge;16</span> (catches verify M=2&ndash;7, spares single-token decode), via Mira's own MTP patch.</p>
+      <p class="why">MLX sorts the MoE expert gather only at <span class="mono">&ge;64</span> routed indices; a single-stream verify batch routes <span class="mono">4&times;8=32</span>, so it runs <em>unsorted</em> and an expert two verified tokens share is read twice. I measured the overlap live: <span class="mono">20.6</span> distinct of 32 (~36% reuse). Forcing the sort on is <b>bit-identical</b> (|&Delta;|&thinsp;=&thinsp;0) and the win <em>scales with reuse</em> , the coalescing signature. A resident A/B then streamed the verify forward through 8-32 <em>distinct</em> cold layers (a 14&nbsp;GB working set, cache-defeating) and the speedup held rock-steady at <b>on/off&nbsp;<span class="mono">0.80</span></b> , ~20% off every MoE forward, not decaying with scale. Those forwards are <span class="mono">55%</span> of the cycle, so it projected to +12% end-to-end. The resident full-model A/B then settled it: 36 paired-interleaved reps with the model fully resident gave <b>+4.6% end-to-end, 76 &rarr; ~79.5</b> , ON faster in 36/36 pairs, byte-identical output, accept unchanged. Real and free, but a third of the projection: MoE is a smaller share of the cycle than 55% once the whole stack is resident, so this trims rather than clears 80. The fix is a threshold, not a kernel: sort at <span class="mono">&ge;16</span> (catches verify M=2-7, spares single-token decode), via Mira's own MTP patch.</p>
       <div class="meta"><span class="pill open">measured &middot; full-model confirmed</span><span class="chip good">~20% MoE fwd</span><span class="chip good">+4.6% end-to-end</span><span class="chip">lossless</span></div>
     </div>
     <div class="lev">
@@ -1037,7 +1037,7 @@
     </div>
     <div class="reversal">
       <div class="claim">hoped &middot; &ldquo;this lever reaches 80&rdquo;</div>
-      <div class="fix">The confirm run said <span class="mono">~76&ndash;77</span>, omlx parity, not 80. Reported the real number, kept the <b>+4 gap open and honest</b>.</div>
+      <div class="fix">The confirm run said <span class="mono">~76-77</span>, omlx parity, not 80. Reported the real number, kept the <b>+4 gap open and honest</b>.</div>
     </div>
     <p style="margin-top:22px">The discipline that came out of it: if a mechanism can settle a question, run it before asserting, and label every claim as measured, assumed, or not yet checked. Every number on this page is from a bench run with production down and <code>MLX_ENABLE_TF32=0</code>, or it is cited.</p>
   </div>
@@ -1056,7 +1056,7 @@
     <div class="ref" id="ref-hass"><span class="id"><a href="https://arxiv.org/abs/2408.15766">2408.15766</a></span><span class="what"><b>HASS</b> , carry the head's own hidden forward to fix exposure bias. Built into the multi-step retrain; still hit the ceiling.<span class="full">Lefan Zhang et&nbsp;al. (2024), &ldquo;Learning Harmonized Representations for Speculative Sampling&rdquo; (HASS).</span></span></div>
     <div class="ref" id="ref-eagle2"><span class="id"><a href="https://arxiv.org/abs/2406.16858">2406.16858</a></span><span class="what"><b>EAGLE-2</b> , dynamic draft trees. The technique we deliberately rejected for this hybrid MoE (section 06).<span class="full">Yuhui Li et&nbsp;al. (2024), &ldquo;EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees&rdquo;.</span></span></div>
     <div class="ref" id="ref-eagle3"><span class="id"><a href="https://arxiv.org/abs/2503.01840">2503.01840</a></span><span class="what"><b>EAGLE-3</b> , training-time test and richer trees. Same rejection reasoning: linear state does not fork cheaply.<span class="full">Yuhui Li et&nbsp;al. (2025), &ldquo;EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test&rdquo;.</span></span></div>
-    <div class="ref" id="ref-moesd"><span class="id"><a href="https://arxiv.org/abs/2505.19645">2505.19645</a></span><span class="what"><b>MoESD</b> , measured the batch-1 expert-union ratio at 1.25&ndash;1.42&times;. This is the honest ceiling on MoE speculative gains.<span class="full">Zongle Huang et&nbsp;al. (2025), &ldquo;MoESD: Unveil Speculative Decoding&rsquo;s Potential for Accelerating Sparse MoE&rdquo;.</span></span></div>
+    <div class="ref" id="ref-moesd"><span class="id"><a href="https://arxiv.org/abs/2505.19645">2505.19645</a></span><span class="what"><b>MoESD</b> , measured the batch-1 expert-union ratio at 1.25-1.42&times;. This is the honest ceiling on MoE speculative gains.<span class="full">Zongle Huang et&nbsp;al. (2025), &ldquo;MoESD: Unveil Speculative Decoding&rsquo;s Potential for Accelerating Sparse MoE&rdquo;.</span></span></div>
     <div class="ref" id="ref-acceptmoe"><span class="id"><a href="https://arxiv.org/abs/2608.02989">2608.02989</a></span><span class="what"><b>AcceptMoE</b> , verifier expert-set shrink for 1.29&times;. Rejected: risks the losslessness invariant on a resident model.<span class="full">Shuang Liang et&nbsp;al. (2026), &ldquo;AcceptMoE: Commitment-Weighted Self-Sizing Verifier Expert Sets for Efficient MoE Speculative Decoding&rdquo;.</span></span></div>
     <div class="ref" id="ref-draftexpert"><span class="id"><a href="https://arxiv.org/abs/2607.24434">2607.24434</a></span><span class="what"><b>DraftExpert</b> , 1.45&times; by hiding expert-offload latency. Not applicable: our experts are resident.<span class="full">Dengke Han (2026), &ldquo;DraftExpert: Expansion-Aware Self-Speculative Decoding for End-Device MoE Inference&rdquo;.</span></span></div>
     <div class="ref" id="ref-evict"><span class="id"><a href="https://arxiv.org/abs/2605.00342">2605.00342</a></span><span class="what"><b>EVICT</b> , MoE expert eviction on Qwen3-30B-A3B. A memory-pressure tool; this deployment is not expert-memory bound.<span class="full">Lehan Pan et&nbsp;al. (2026), &ldquo;Making Every Verified Token Count: Adaptive Verification for MoE Speculative Decoding&rdquo; (EVICT).</span></span></div>

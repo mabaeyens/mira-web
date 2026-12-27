@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aura: privacy policy</title>
-<meta name="description" content="The Aura privacy policy.">
+<meta name="description" content="What Aura sends, to which weather and news services, and what stays on your device.">
 <link rel="canonical" href="https://askmira.es/aura/privacy/">
 <link rel="alternate" hreflang="en" href="https://askmira.es/aura/privacy/"><link rel="alternate" hreflang="es" href="https://askmira.es/aura/privacidad/"><link rel="alternate" hreflang="x-default" href="https://askmira.es/aura/privacy/">
 <meta property="og:title" content="Aura: privacy policy">
-<meta property="og:description" content="The Aura privacy policy.">
+<meta property="og:description" content="What Aura sends, to which weather and news services, and what stays on your device.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://askmira.es/aura/privacy/">
 <meta property="og:locale" content="en_US">
@@ -126,7 +126,7 @@
 
         
           <p class="updated">
-            Last updated: 26 December 2026
+            Last updated: 27 December 2026
             
           </p>
 
@@ -140,13 +140,11 @@
           
             <ul>
               <li>No account. No sign-up. No tracking. No analytics. No ads.</li>
-              <li>No servers of mine. Aura talks only to Spain's official public data services for the
-                weather, and to public open-data sources<sup><a href="#svc-cams">*</a></sup>. It never
+              <li>No servers of mine. For the weather, Aura talks to Spain's official public data services and to public open-data sources<sup><a href="#svc-cams">*</a></sup>. The news card also reads <a href="#svc-news">feeds from four publishers</a>. It never
                 phones home to me, because there is no “Aura cloud”.</li>
-              <li>Your location is matched to your municipality entirely on your device. Only that
-                municipality's public code (never your actual position) is sent to the official services to
-                fetch its forecast. It is never linked to your identity, because there is no identity: Aura
-                has no accounts.</li>
+              <li>On iPhone, iPad and Android, your location is matched to your municipality entirely on your device. Only that
+                municipality's public code and centre point (never your actual position) leave it. It is never linked to your identity, because Aura
+                has no accounts. The <a href="#pebble">Pebble faces</a> work differently.</li>
               <li>It's open source, so you can check every word of this for yourself:
                 <a href="https://github.com/mabaeyens/aura-apps">aura-apps</a>
                 (iPhone, iPad, Apple&nbsp;Watch) and
@@ -166,13 +164,12 @@
           
           <h3>Your location</h3>
           <p>
-            If you grant location access (“While Using the App”), Aura takes a rough, kilometre-level fix
+            If you grant location access (“While Using the App”), Aura asks for a coarse, kilometre-level location
             and, on your device, matches it to the nearest Spanish municipality from a list bundled in the
             app, the same list you can pick from by hand. Only public identifiers then leave your device:
             that municipality's official code (its INE code) is sent to AEMET, the code of the nearest
             air-quality station to MITECO, and that municipality's centroid coordinates to Open-Meteo for
-            the hourly UV index, to fetch the forecast, the air reading, and the UV. Your actual
-            coordinates never leave your device, the request carries no name, account, or device identifier
+            the hourly UV index, to fetch the forecast, the air reading, and the UV. From these apps, your actual coordinates never leave your device, the request carries no name, account, or device identifier
             that ties it to you, and Aura keeps no history of where you've been.
           </p>
           <p>
@@ -194,6 +191,7 @@
               Only the selected municipality's centroid coordinates are sent, never your device's actual
               position, and the request carries no key, account, or identifier.
               <a href="https://open-meteo.com">open-meteo.com</a></li>
+            <li id="svc-news"><strong>News feeds.</strong> The news card in the iPhone, iPad and Android apps downloads headlines and pictures straight from RTVE, AEMET, tiempo.com (Meteored, a commercial site) and aemetblog.es. No location, key or account goes with the request, but each of them sees your IP address, as any website does. There is no switch to turn this off yet.</li>
           </ul>
           
           <p>
@@ -205,7 +203,7 @@
           
           <h3>What actually leaves your device</h3>
           <p>
-            Because the match happens on your device, each outbound request carries only an identifier or a
+            Because the match happens on your device, each weather request from the phone and tablet apps carries only an identifier or a
             town centroid, never your GPS position. Here is the exact user data each one sends, with Madrid
             as the example:
           </p>
@@ -235,11 +233,11 @@ latitude=XX&amp;longitude=YY</code></pre>
           
 
           
-          <h3>Aura on Pebble</h3>
-          <p>The five Pebble faces and watchapps (Essential, LCD, Pixel, Sky and Cityscape) declare the permissions they use, and the Pebble app asks you to approve them when you install.</p>
+          <h3 id="pebble">Aura on Pebble</h3>
+          <p>The five Pebble faces and watchapps (Essential, LCD, Sky, Cityscape and Pixel, which is not out yet) declare the permissions they use, and the Pebble app asks you to approve them when you install.</p>
           <ul>
             <li><strong>Internet</strong>, to <code>api.open-meteo.com</code> for the forecast (all five), <code>geocoding-api.open-meteo.com</code> for city search in the settings (optional), <code>air-quality-api.open-meteo.com</code> for air quality (Sky and Cityscape), and <code>opendata.aemet.es</code> for the AEMET forecast in Spain (Sky and Cityscape, optional).</li>
-            <li><strong>Location</strong> (optional): your phone's position, to show the weather where you are. Otherwise pick a city in the settings. LCD and Pixel round the position to two decimals before sending it.</li>
+            <li><strong>Location</strong> (optional): your phone's position, to show the weather where you are, or pick a city in the settings instead. LCD and Pixel round it to a coarse location (two decimals, about a kilometre) before sending it. Essential, Sky and Cityscape don't yet: they send what the phone gives them, which is your precise position if precise location is switched on for the Pebble app.</li>
             <li><strong>Health</strong> (Essential and Pixel only): reads steps and heart rate on the watch. They never leave it.</li>
           </ul>
           <p>No accounts and no analytics.</p>

@@ -15,7 +15,7 @@
 
         
           <p class="updated">
-            Última actualización: 26 de diciembre de 2026
+            Última actualización: 27 de diciembre de 2026
             
           </p>
 
@@ -28,8 +28,8 @@
           
             <ul>
               <li>Sin cuenta. Sin registro. Sin seguimiento. Sin analíticas. Sin anuncios.</li>
-              <li>Sin servidores propios. Aura solo se comunica con los servicios públicos oficiales de datos de España para el tiempo, y con fuentes públicas de datos abiertos<sup><a href="#svc-cams">*</a></sup>. Nunca llama a casa, porque no existe ninguna «nube de Aura».</li>
-              <li>Tu ubicación se asocia a tu municipio íntegramente en tu dispositivo. A los servicios oficiales solo se envía el código público de ese municipio (nunca tu posición real) para obtener su previsión. Nunca se vincula a tu identidad, porque no hay identidad: Aura no tiene cuentas.</li>
+              <li>Sin servidores míos. Para el tiempo, Aura se comunica con los servicios públicos oficiales de datos de España y con fuentes públicas de datos abiertos<sup><a href="#svc-cams">*</a></sup>. La tarjeta de noticias lee además <a href="#svc-news">los canales de cuatro medios</a>. Nunca llama a casa, porque no existe ninguna «nube de Aura».</li>
+              <li>En iPhone, iPad y Android, tu ubicación se asocia a tu municipio íntegramente en tu dispositivo. Solo salen el código público y el punto central de ese municipio (nunca tu posición real). Nunca se vincula a tu identidad, porque Aura no tiene cuentas. Las <a href="#pebble">esferas de Pebble</a> funcionan de otra manera.</li>
               <li>Es de código abierto, así que puedes comprobar cada palabra por ti mismo:
                 <a href="https://github.com/mabaeyens/aura-apps">aura-apps</a>
                 (iPhone, iPad, Apple&nbsp;Watch) y
@@ -48,7 +48,7 @@
           
           <h3>Tu ubicación</h3>
           <p>
-            Si permites el acceso a la ubicación («Mientras se usa la app»), Aura toma una posición aproximada, a nivel de kilómetro, y, en tu dispositivo, la asocia al municipio español más cercano de una lista incluida en la app, la misma que puedes elegir a mano. Solo salen entonces de tu dispositivo identificadores públicos: el código oficial de ese municipio (su código INE) se envía a AEMET, el código de la estación de calidad del aire más cercana, a MITECO, y las coordenadas del centro de ese municipio, a Open-Meteo para el índice UV horario, para obtener la previsión, la lectura del aire y el UV. Tus coordenadas reales nunca salen de tu dispositivo, la petición no lleva ningún nombre, cuenta ni identificador de dispositivo que te relacione con ella, y Aura no guarda ningún historial de por dónde has estado.
+            Si permites el acceso a la ubicación («Mientras se usa la app»), Aura toma una posición aproximada, a nivel de kilómetro, y, en tu dispositivo, la asocia al municipio español más cercano de una lista incluida en la app, la misma que puedes elegir a mano. Solo salen entonces de tu dispositivo identificadores públicos: el código oficial de ese municipio (su código INE) se envía a AEMET, el código de la estación de calidad del aire más cercana, a MITECO, y las coordenadas del centro de ese municipio, a Open-Meteo para el índice UV horario, para obtener la previsión, la lectura del aire y el UV. Desde estas apps, tus coordenadas reales nunca salen de tu dispositivo, la petición no lleva ningún nombre, cuenta ni identificador de dispositivo que te relacione con ella, y Aura no guarda ningún historial de por dónde has estado.
           </p>
           <p>
             Puedes rechazar el acceso a la ubicación y Aura sigue funcionando; solo tendrás que elegir el lugar tú mismo.
@@ -64,6 +64,7 @@
             <li><strong>MITECO</strong>, el Ministerio para la Transición Ecológica, para las lecturas de calidad del aire (ICA). <a href="https://www.miteco.gob.es">miteco.gob.es</a></li>
             <li id="svc-cams"><strong>Open-Meteo</strong>, una API meteorológica europea y abierta que sirve los datos del Servicio de Vigilancia Atmosférica de Copernicus de la UE (CAMS), para la predicción horaria del índice UV. Solo se envían las coordenadas del centro del municipio elegido,nunca la posición real de tu dispositivo, y la petición no lleva clave, cuenta ni identificador.
               <a href="https://open-meteo.com">open-meteo.com</a></li>
+            <li id="svc-news"><strong>Noticias.</strong> La tarjeta de noticias de las apps de iPhone, iPad y Android descarga titulares e imágenes directamente de RTVE, AEMET, tiempo.com (Meteored, una web comercial) y aemetblog.es. Con la petición no va ninguna ubicación, clave ni cuenta, pero cada uno ve tu dirección IP, como cualquier web. Todavía no hay un interruptor para desactivarlo.</li>
           </ul>
           
           <p>
@@ -74,7 +75,7 @@
           
           <h3>Qué sale realmente de tu dispositivo</h3>
           <p>
-            Como la asociación ocurre en tu dispositivo, cada petición saliente solo lleva un identificador o el centroide de un municipio, nunca tu posición GPS. Estos son los datos exactos que envía cada una, con Madrid como ejemplo:
+            Como la asociación ocurre en tu dispositivo, cada petición del tiempo de las apps de teléfono y tableta solo lleva un identificador o el centroide de un municipio, nunca tu posición GPS. Estos son los datos exactos que envía cada una, con Madrid como ejemplo:
           </p>
           
 <pre><code>// AEMET, un ID de municipio, no un código postal: el ID con el que AEMET indexa las predicciones.
@@ -95,11 +96,11 @@ latitude=XX&amp;longitude=YY</code></pre>
           
 
           
-          <h3>Aura en Pebble</h3>
-          <p>Las cinco esferas y apps de Pebble (Essential, LCD, Pixel, Sky y Cityscape) declaran los permisos que usan, y la app de Pebble te pide aprobarlos al instalar.</p>
+          <h3 id="pebble">Aura en Pebble</h3>
+          <p>Las cinco esferas y apps de Pebble (Essential, LCD, Sky, Cityscape y Pixel, que todavía no ha salido) declaran los permisos que usan, y la app de Pebble te pide aprobarlos al instalar.</p>
           <ul>
             <li><strong>Internet</strong>, hacia <code>api.open-meteo.com</code> para la previsión (las cinco), <code>geocoding-api.open-meteo.com</code> para buscar ciudad en los ajustes (opcional), <code>air-quality-api.open-meteo.com</code> para la calidad del aire (Sky y Cityscape) y <code>opendata.aemet.es</code> para la previsión de AEMET en España (Sky y Cityscape, opcional).</li>
-            <li><strong>Ubicación</strong> (opcional): la posición del teléfono, para mostrar el tiempo donde estás. Si no, elige una ciudad en los ajustes. LCD y Pixel redondean la posición a dos decimales antes de enviarla.</li>
+            <li><strong>Ubicación</strong> (opcional): la posición del teléfono, para mostrar el tiempo donde estás; si lo prefieres, elige una ciudad en los ajustes. LCD y Pixel la redondean a una ubicación aproximada (dos decimales, alrededor de un kilómetro) antes de enviarla. Essential, Sky y Cityscape todavía no: envían lo que les da el teléfono, que es tu posición exacta si la app de Pebble tiene activada la ubicación precisa.</li>
             <li><strong>Salud</strong> (solo Essential y Pixel): lee pasos y pulso en el reloj. Nunca salen de él.</li>
           </ul>
           <p>Sin cuentas y sin analíticas.</p>

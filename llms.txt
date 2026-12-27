@@ -34,9 +34,9 @@ Links below are to the English pages. Every page also exists in Spanish, startin
 
 ## Optional
 
-- [Mira: privacy policy](https://askmira.es/mira/privacy/): The Mira privacy policy.
-- [Mira: help and support](https://askmira.es/mira/support/): Help and support for Mira.
-- [Vera: privacy policy](https://askmira.es/vera/privacy/): The Vera privacy policy.
-- [Vera: help and support](https://askmira.es/vera/support/): Help and support for Vera.
-- [Aura: privacy policy](https://askmira.es/aura/privacy/): The Aura privacy policy.
-- [Aura: help and support](https://askmira.es/aura/support/): Help and support for Aura.
+- [Mira: privacy policy](https://askmira.es/mira/privacy/): What Mira stores, what leaves your Mac and which outside services it talks to, in plain words.
+- [Mira: help and support](https://askmira.es/mira/support/): Help with Mira for Mac, iPhone and iPad: email me or open a discussion on GitHub.
+- [Vera: privacy policy](https://askmira.es/vera/privacy/): What Vera stores, where your GitHub token lives and when the app uses the network.
+- [Vera: help and support](https://askmira.es/vera/support/): Help with Vera for iPhone, iPad and Mac: email me or open an issue on GitHub.
+- [Aura: privacy policy](https://askmira.es/aura/privacy/): What Aura sends, to which weather and news services, and what stays on your device.
+- [Aura: help and support](https://askmira.es/aura/support/): Help with Aura: email me, get your free AEMET key and read the common questions.
