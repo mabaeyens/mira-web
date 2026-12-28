@@ -52,4 +52,8 @@
 <url><loc>https://askmira.es/aura/privacidad/</loc><xhtml:link rel="alternate" hreflang="en" href="https://askmira.es/aura/privacy/"/><xhtml:link rel="alternate" hreflang="es" href="https://askmira.es/aura/privacidad/"/></url>
 <url><loc>https://askmira.es/aura/support/</loc><xhtml:link rel="alternate" hreflang="en" href="https://askmira.es/aura/support/"/><xhtml:link rel="alternate" hreflang="es" href="https://askmira.es/aura/soporte/"/></url>
 <url><loc>https://askmira.es/aura/soporte/</loc><xhtml:link rel="alternate" hreflang="en" href="https://askmira.es/aura/support/"/><xhtml:link rel="alternate" hreflang="es" href="https://askmira.es/aura/soporte/"/></url>
+<url><loc>https://askmira.es/aura/pebble/privacy/</loc><xhtml:link rel="alternate" hreflang="en" href="https://askmira.es/aura/pebble/privacy/"/><xhtml:link rel="alternate" hreflang="es" href="https://askmira.es/es/aura/pebble/privacidad/"/></url>
+<url><loc>https://askmira.es/es/aura/pebble/privacidad/</loc><xhtml:link rel="alternate" hreflang="en" href="https://askmira.es/aura/pebble/privacy/"/><xhtml:link rel="alternate" hreflang="es" href="https://askmira.es/es/aura/pebble/privacidad/"/></url>
+<url><loc>https://askmira.es/aura/pebble/support/</loc><xhtml:link rel="alternate" hreflang="en" href="https://askmira.es/aura/pebble/support/"/><xhtml:link rel="alternate" hreflang="es" href="https://askmira.es/es/aura/pebble/soporte/"/></url>
+<url><loc>https://askmira.es/es/aura/pebble/soporte/</loc><xhtml:link rel="alternate" hreflang="en" href="https://askmira.es/aura/pebble/support/"/><xhtml:link rel="alternate" hreflang="es" href="https://askmira.es/es/aura/pebble/soporte/"/></url>
 </urlset>

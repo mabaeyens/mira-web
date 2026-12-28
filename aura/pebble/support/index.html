@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura on Pebble: help and support</title>
+<meta name="description" content="Permissions, weather sources, the AEMET key and how to report a bug in my Pebble faces.">
+<link rel="canonical" href="https://askmira.es/aura/pebble/support/">
+<link rel="alternate" hreflang="en" href="https://askmira.es/aura/pebble/support/"><link rel="alternate" hreflang="es" href="https://askmira.es/es/aura/pebble/soporte/"><link rel="alternate" hreflang="x-default" href="https://askmira.es/aura/pebble/support/">
+<meta property="og:title" content="Aura on Pebble: help and support">
+<meta property="og:description" content="Permissions, weather sources, the AEMET key and how to report a bug in my Pebble faces.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://askmira.es/aura/pebble/support/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://askmira.es/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F1F2F5">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('mira-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.setAttribute('data-theme',t);window.miraTheme=function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('mira-theme',n)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==='dark'?'#121419':'#F1F2F5'}})()</script>
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/fonts.css?v=c0e75a7d">
+<link rel="stylesheet" href="/assets/inner.css?v=e6261457">
+<link rel="stylesheet" href="/assets/app.css?v=b4d3a0f7">
+<style>:root{--app:#1F66B8;--app-dk:#6AAEF2}</style>
+<link rel="stylesheet" href="/assets/dark.css?v=7f4a4cde">
+</head>
+<body>
+<div class="bar solid"><div class="wrap">
+  <a class="brand" href="/">askmira.es</a>
+  <nav aria-label="Main">
+    <div class="dd-wrap">
+      <a href="/#apps" class="dd-t">Apps <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a>
+      <div class="dd">
+        <a class="dd-i" href="/mira/"><img src="/assets/icon.png" alt=""><span><b style="color:var(--mira-s)">Mira</b><i>AI assistant that runs on your own Mac</i></span><em>In beta</em></a>
+        <a class="dd-i" href="/vera/"><img src="/vera/assets/icon.png" alt=""><span><b style="color:var(--vera-s)">Vera</b><i>Markdown editor for your git repos</i></span><em>App Store</em></a>
+        <a class="dd-i" href="/aura/"><img src="/aura/assets/icon.png" alt=""><span><b style="color:var(--aura-s)">Aura</b><i>Weather for Spain, from AEMET data</i></span><em>App Store</em></a>
+      </div>
+    </div>
+    <a href="/writing/">Writing</a><a href="/about/">About</a><a href="https://github.com/mabaeyens">GitHub</a><span class="lang"><b>EN</b> / <a href="/es/aura/pebble/soporte/" hreflang="es" lang="es">ES</a></span><button class="tt" type="button" onclick="miraTheme()" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+  </nav>
+</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="pen" x="-20%" y="-40%" width="140%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+  <radialGradient id="sg"><stop offset="0" stop-color="#F4BE50" stop-opacity=".42"/><stop offset=".45" stop-color="#F4BE50" stop-opacity=".14"/><stop offset="1" stop-color="#F4BE50" stop-opacity="0"/></radialGradient>
+  </defs></svg>
+<div class="pband">
+<div class="sky" aria-hidden="true">
+    <svg class="sun" viewBox="0 0 160 160" fill="rgba(244,190,80,.30)" stroke="#E9A93A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)">
+      <circle class="glow" cx="80" cy="80" r="80" fill="url(#sg)" stroke="none"/>
+      <path d="M80 8 C82 52 96 66 152 80 C96 94 82 108 80 152 C78 108 64 94 8 80 C64 66 78 52 80 8 Z"/>
+      <path d="M128 118 C129 128 133 131 142 132 C133 133 129 136 128 146 C127 136 123 133 114 132 C123 131 127 128 128 118 Z"/>
+    </svg>
+    <svg class="cl c1" viewBox="0 0 220 96" fill="none" stroke="#8D97B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><path d="M22 74 C8 74 4 56 19 52 C16 35 35 27 48 36 C54 17 83 13 95 30 C107 19 132 23 136 40 C155 32 177 43 172 59 C191 59 201 74 184 76 Z"/><path d="M58 63 C78 67 98 65 118 60"/></svg>
+    <svg class="cl c2" viewBox="0 0 220 96" fill="none" stroke="#8D97B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><path d="M26 76 C10 76 8 58 24 55 C24 38 42 32 54 40 C62 22 90 22 100 38 C116 30 138 38 138 52 C158 50 172 64 160 76 Z"/><path d="M52 66 C70 69 88 68 104 64"/></svg>
+    <svg class="cl c3" viewBox="0 0 220 96" fill="none" stroke="#8D97B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><path d="M18 72 C6 72 4 58 16 55 C16 42 30 37 40 43 C46 28 68 27 77 40 C88 33 106 38 106 50 C122 50 130 62 120 72 Z"/></svg>
+    <svg class="cl c4" viewBox="0 0 220 96" fill="none" stroke="#8D97B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><path d="M22 74 C8 74 4 56 19 52 C16 35 35 27 48 36 C54 17 83 13 95 30 C107 19 132 23 136 40 C155 32 177 43 172 59 C191 59 201 74 184 76 Z"/><path d="M58 63 C78 67 98 65 118 60"/></svg>
+    <svg class="cl v1" viewBox="0 0 120 56" fill="none" stroke="#2FA9AF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><g class="bob"><path class="bf" stroke="none" d="M36 10 C26 18 20 24 14 30 C22 36 28 41 38 49 L52 50 L82 49 C92 41 98 36 106 30 C100 24 94 18 84 10 L71 7 Z"/><path d="M36 10 C26 18 20 24 14 30 C22 36 28 41 38 49"/><path d="M71 7 C66 20 61 34 52 50"/><path d="M84 10 C94 18 100 24 106 30 C98 36 92 41 82 49"/></g></svg>
+    <svg class="cl c7" viewBox="0 0 220 96" fill="none" stroke="#8D97B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><path d="M22 74 C8 74 4 56 19 52 C16 35 35 27 48 36 C54 17 83 13 95 30 C107 19 132 23 136 40 C155 32 177 43 172 59 C191 59 201 74 184 76 Z"/><path d="M58 63 C78 67 98 65 118 60"/></svg>
+    <svg class="cl c8" viewBox="0 0 220 96" fill="none" stroke="#8D97B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><path d="M26 76 C10 76 8 58 24 55 C24 38 42 32 54 40 C62 22 90 22 100 38 C116 30 138 38 138 52 C158 50 172 64 160 76 Z"/><path d="M52 66 C70 69 88 68 104 64"/></svg>
+    <svg class="cl c9" viewBox="0 0 220 96" fill="none" stroke="#8D97B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><path d="M18 72 C6 72 4 58 16 55 C16 42 30 37 40 43 C46 28 68 27 77 40 C88 33 106 38 106 50 C122 50 130 62 120 72 Z"/></svg>
+    <svg class="cl v4" viewBox="0 0 120 56" fill="none" stroke="#2FA9AF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><g class="bob"><path class="bf" stroke="none" d="M36 10 C26 18 20 24 14 30 C22 36 28 41 38 49 L52 50 L82 49 C92 41 98 36 106 30 C100 24 94 18 84 10 L71 7 Z"/><path d="M36 10 C26 18 20 24 14 30 C22 36 28 41 38 49"/><path d="M71 7 C66 20 61 34 52 50"/><path d="M84 10 C94 18 100 24 106 30 C98 36 92 41 82 49"/></g></svg>
+    <svg class="cl v3" viewBox="0 0 120 56" fill="none" stroke="#2FA9AF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><g class="bob"><path class="bf" stroke="none" d="M36 10 C26 18 20 24 14 30 C22 36 28 41 38 49 L52 50 L82 49 C92 41 98 36 106 30 C100 24 94 18 84 10 L71 7 Z"/><path d="M36 10 C26 18 20 24 14 30 C22 36 28 41 38 49"/><path d="M71 7 C66 20 61 34 52 50"/><path d="M84 10 C94 18 100 24 106 30 C98 36 92 41 82 49"/></g></svg>
+    <svg class="cl v2" viewBox="0 0 120 56" fill="none" stroke="#2FA9AF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)"><g class="bob"><path class="bf" stroke="none" d="M36 10 C26 18 20 24 14 30 C22 36 28 41 38 49 L52 50 L82 49 C92 41 98 36 106 30 C100 24 94 18 84 10 L71 7 Z"/><path d="M36 10 C26 18 20 24 14 30 C22 36 28 41 38 49"/><path d="M71 7 C66 20 61 34 52 50"/><path d="M84 10 C94 18 100 24 106 30 C98 36 92 41 82 49"/></g></svg>
+    <div class="nt" aria-hidden="true">
+    <svg class="sp" style="left:45.5%;top:54.1%;width:10px;height:10px;--d:4.3s;--dl:-0.9s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:20.9%;top:75.1%;width:10px;height:10px;--d:5.0s;--dl:-1.2s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:11.8%;top:32.1%;width:6px;height:6px;--d:4.7s;--dl:-0.7s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:62.6%;top:57.2%;width:16px;height:16px;--d:6.4s;--dl:-2.1s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:60.9%;top:19.5%;width:6px;height:6px;--d:5.8s;--dl:-5.6s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:6.4%;top:81.6%;width:6px;height:6px;--d:5.6s;--dl:-4.0s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:25.0%;top:31.3%;width:6px;height:6px;--d:5.1s;--dl:-3.3s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:29.1%;top:91.8%;width:9px;height:9px;--d:5.3s;--dl:-4.1s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:9.6%;top:71.9%;width:10px;height:10px;--d:2.9s;--dl:-4.3s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:9.3%;top:7.5%;width:6px;height:6px;--d:3.4s;--dl:-0.4s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:69.6%;top:42.1%;width:7px;height:7px;--d:5.6s;--dl:-4.4s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:93.6%;top:71.2%;width:9px;height:9px;--d:3.0s;--dl:-1.8s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:4.0%;top:46.0%;width:10px;height:10px;--d:3.2s;--dl:-2.6s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:45.1%;top:22.4%;width:7px;height:7px;--d:4.2s;--dl:-3.7s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:40.1%;top:91.1%;width:6px;height:6px;--d:3.6s;--dl:-0.2s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:78.5%;top:32.2%;width:9px;height:9px;--d:3.3s;--dl:-3.6s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:83.3%;top:61.2%;width:6px;height:6px;--d:2.7s;--dl:-5.1s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:44.5%;top:6.8%;width:8px;height:8px;--d:5.8s;--dl:-3.7s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:10.0%;top:24.0%;width:7px;height:7px;--d:2.6s;--dl:-3.8s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:58.2%;top:77.6%;width:11px;height:11px;--d:6.0s;--dl:-4.9s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:17.5%;top:84.1%;width:7px;height:7px;--d:5.4s;--dl:-5.0s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <svg class="sp" style="left:7.5%;top:15.4%;width:8px;height:8px;--d:3.5s;--dl:-1.8s" viewBox="-7 -7 14 14" fill="rgba(240,226,176,.55)" stroke="#F0E2B0" stroke-width="1" stroke-linejoin="round" filter="url(#pen)"><path d="M0 -6 C.5 -1.8 1.8 -.5 6 0 C1.8 .5 .5 1.8 0 6 C-.5 1.8 -1.8 .5 -6 0 C-1.8 -.5 -.5 -1.8 0 -6Z"/></svg>
+    <i class="dt" style="left:26.7%;top:78.1%;--d:6.0s;--dl:-5.7s"></i>
+    <i class="dt" style="left:18.8%;top:68.8%;--d:3.3s;--dl:-6.2s"></i>
+    <i class="dt" style="left:55.7%;top:80.7%;--d:6.1s;--dl:-5.8s"></i>
+    <i class="dt" style="left:90.1%;top:22.4%;--d:3.1s;--dl:-5.8s"></i>
+    <i class="dt" style="left:44.8%;top:9.4%;--d:3.9s;--dl:-5.0s"></i>
+    <i class="dt" style="left:56.9%;top:15.8%;--d:4.8s;--dl:-0.9s"></i>
+    <i class="dt" style="left:96.1%;top:63.1%;--d:6.5s;--dl:-3.3s"></i>
+    <i class="dt" style="left:15.5%;top:7.2%;--d:3.1s;--dl:-0.7s"></i>
+    <i class="dt" style="left:69.3%;top:90.6%;--d:3.1s;--dl:-2.9s"></i>
+    <i class="dt" style="left:48.3%;top:69.7%;--d:4.6s;--dl:-0.0s"></i>
+    <i class="dt" style="left:9.2%;top:53.1%;--d:6.7s;--dl:-0.8s"></i>
+    <i class="dt" style="left:72.8%;top:67.3%;--d:7.0s;--dl:-0.7s"></i>
+    <i class="dt" style="left:35.8%;top:65.7%;--d:7.5s;--dl:-1.0s"></i>
+    <i class="dt" style="left:42.0%;top:75.1%;--d:7.3s;--dl:-3.4s"></i>
+    <i class="dt" style="left:62.0%;top:38.4%;--d:5.9s;--dl:-3.1s"></i>
+    <i class="dt" style="left:9.7%;top:61.5%;--d:8.0s;--dl:-1.0s"></i>
+    <i class="dt" style="left:71.9%;top:39.0%;--d:6.7s;--dl:-3.4s"></i>
+    <i class="dt" style="left:44.3%;top:79.5%;--d:3.4s;--dl:-2.0s"></i>
+    <i class="dt" style="left:4.9%;top:58.1%;--d:5.4s;--dl:-6.2s"></i>
+    <i class="dt" style="left:69.0%;top:48.8%;--d:6.1s;--dl:-0.6s"></i>
+    <i class="dt" style="left:26.6%;top:5.0%;--d:4.5s;--dl:-2.6s"></i>
+    <i class="dt" style="left:21.4%;top:19.3%;--d:7.5s;--dl:-2.7s"></i>
+    <i class="dt" style="left:44.4%;top:84.3%;--d:4.6s;--dl:-2.7s"></i>
+    <i class="dt" style="left:21.1%;top:42.8%;--d:7.0s;--dl:-0.7s"></i>
+    <i class="dt" style="left:86.5%;top:38.6%;--d:5.9s;--dl:-5.5s"></i>
+    <i class="dt" style="left:15.1%;top:48.7%;--d:7.2s;--dl:-1.2s"></i>
+    </div>
+  </div>
+  <div class="wrap pbw"><div class="eyebrow">Aura on Pebble · Support</div><h1 class="ph1">Help and support</h1></div>
+</div>
+<div class="wrap page" style="padding-top:34px"><div class="prose3">
+<p>Help with my Pebble faces, watchapps and the Aura AEMET plugin. What each one does is on the <a href="/aura/pebble/">Pebble page</a>.</p>
+<h2>Report a bug or ask a question</h2>
+<p>Email me at <a href="mailto:pebble@askmira.es">pebble@askmira.es</a>, or open an issue on GitHub: <a href="https://github.com/mabaeyens/aura-pixel/issues">Aura Pixel</a>, or <a href="https://github.com/mabaeyens/aura-pebble/issues">everything else</a>.</p>
+<p>Tell me your watch model, your phone and Pebble app version, which face or app it is and its version, the weather source you picked, and what you expected to see.</p>
+<h2>Which permissions does the Pebble app ask for?</h2>
+<ul>
+<li><strong>Internet</strong>: Open-Meteo for the forecast, plus, as optional ones, its city search and its air quality service. Sky and Cityscape can also use AEMET, and the Aura AEMET plugin only talks to AEMET.</li>
+<li><strong>Location</strong>: optional in the faces and watchapps, needed by the AEMET plugin.</li>
+<li><strong>Health</strong> (Essential and Pixel only, optional): steps and heart rate, read on the watch and never sent anywhere.</li>
+</ul>
+<p>The prompts need the Pebble app 2.0.0 or later. The details are in the <a href="/aura/pebble/privacy/">privacy policy</a>.</p>
+<h2>Can I use a face without sharing my location?</h2>
+<p>Yes. Search for a city in the face's settings and save. Picking a city turns off the phone location switch, and the weather is then for that city.</p>
+<h2>What does Same as the Weather app do?</h2>
+<p>It is a weather Source choice in Essential, LCD and Pixel. The temperature and sky then come from the weather provider set on your watch, such as <a href="https://apps.repebble.com/bd45eabbb9874367905eaed4">Aura AEMET</a>, for your first weather location. Open-Meteo fills in what the provider doesn't have, for the same place. If the provider has nothing for it, the face uses Open-Meteo with its own location.</p>
+<h2>I picked a city, but the weather is for somewhere else</h2>
+<p>Check that the phone location switch is off in the face's settings, and save.</p>
+<p>With Same as the Weather app, it depends on your first weather location. If that is your current position, your picked city wins and Open-Meteo is used. If it is a saved place, the face shows that place, so change it in the Weather settings or switch the source back.</p>
+<h2>Getting an AEMET key for the Aura AEMET plugin</h2>
+<ol>
+<li><a href="https://opendata.aemet.es/centrodedescargas/altaUsuario">Request a free AEMET OpenData key</a>. AEMET emails it to you.</li>
+<li>Open the Aura AEMET settings in the Pebble app, paste the key and press Save.</li>
+<li>Choose Aura AEMET under Settings, Weather, Weather provider.</li>
+</ol>
+<p>Keys expire every 3 months. The plugin's settings page shows the date and warns a week before, so request a new one and paste it in the same place. The key is stored encrypted on the phone.</p>
+<p>The plugin covers weather locations in Spain and needs the Pebble app 2.0.0 or later. Other locations keep Pebble's own forecast. It is independent, not affiliated with or endorsed by AEMET.</p>
+<h2>AEMET in Sky and Cityscape</h2>
+<p>These two have their own switch: turn on Use AEMET in Spain in their settings and paste your key there. If AEMET doesn't answer, they use Open-Meteo.</p>
+
+</div></div>
+
+<div class="wrap"><div class="foot mono" style="margin-top:50px"><span><a href="/aura/pebble/privacy/">Privacy</a> · <a href="/aura/pebble/support/">Support</a> · <a href="https://github.com/mabaeyens">GitHub</a></span></div></div>
+<script src="/assets/zoom.js?v=0cc1493b" defer></script>
+<script src="/assets/external-links.js?v=635fa7f8" defer></script>
+</body>
+</html>

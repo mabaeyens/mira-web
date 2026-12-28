@@ -1,0 +1,36 @@
+{{sky_defs}}
+<div class="pband">
+{{sky_inner}}
+  <div class="wrap pbw"><div class="eyebrow">Aura en Pebble · Soporte</div><h1 class="ph1">Ayuda y soporte</h1></div>
+</div>
+<div class="wrap page" style="padding-top:34px"><div class="prose3">
+<p>Ayuda con mis esferas y watchapps de Pebble y el plugin Aura AEMET. Lo que hace cada una está en la <a href="{{url:aura-pebble}}">página de Pebble</a>.</p>
+<h2>Avisar de un fallo o preguntar algo</h2>
+<p>Escríbeme a <a href="mailto:pebble@askmira.es">pebble@askmira.es</a>, o abre una incidencia en GitHub: <a href="https://github.com/mabaeyens/aura-pixel/issues">Aura Pixel</a>, o <a href="https://github.com/mabaeyens/aura-pebble/issues">todo lo demás</a>.</p>
+<p>Dime tu modelo de reloj, tu teléfono y la versión de la app de Pebble, qué esfera o app es y su versión, la fuente del tiempo elegida y qué esperabas ver.</p>
+<h2>¿Qué permisos pide la app de Pebble?</h2>
+<ul>
+<li><strong>Internet</strong>: Open-Meteo para la previsión y, como opcionales, su búsqueda de ciudad y su servicio de calidad del aire. Sky y Cityscape también pueden usar AEMET, y el plugin Aura AEMET solo habla con AEMET.</li>
+<li><strong>Ubicación</strong>: opcional en las esferas y watchapps, necesaria para el plugin de AEMET.</li>
+<li><strong>Salud</strong> (solo Essential y Pixel, opcional): pasos y pulso, que se leen en el reloj y no se envían a ningún sitio.</li>
+</ul>
+<p>Las peticiones de permiso necesitan la app de Pebble 2.0.0 o posterior. El detalle está en la <a href="{{url:aura-pebble-privacy}}">política de privacidad</a>.</p>
+<h2>¿Puedo usar una esfera sin compartir mi ubicación?</h2>
+<p>Sí. Busca una ciudad en los ajustes de la esfera y guarda. Al elegirla se desactiva el interruptor de la ubicación del teléfono, y el tiempo pasa a ser el de esa ciudad.</p>
+<h2>¿Qué hace Same as the Weather app?</h2>
+<p>Es una opción del ajuste Source (la fuente del tiempo) en Essential, LCD y Pixel. La temperatura y el cielo vienen entonces del proveedor del tiempo de tu reloj, como <a href="https://apps.repebble.com/bd45eabbb9874367905eaed4">Aura AEMET</a>, para tu primera ubicación del tiempo. Open-Meteo completa lo que el proveedor no tiene, para el mismo lugar. Si el proveedor no tiene nada, la esfera usa Open-Meteo con su propia ubicación.</p>
+<h2>Elegí una ciudad, pero el tiempo es de otro sitio</h2>
+<p>Comprueba que el interruptor de la ubicación del teléfono está desactivado en los ajustes de la esfera, y guarda.</p>
+<p>Con Same as the Weather app, depende de tu primera ubicación del tiempo. Si es tu posición actual, gana la ciudad elegida y se usa Open-Meteo. Si es un lugar guardado, la esfera muestra ese lugar, así que cámbialo en los ajustes de Weather o vuelve a cambiar la fuente.</p>
+<h2>Conseguir una clave de AEMET para el plugin Aura AEMET</h2>
+<ol>
+<li><a href="https://opendata.aemet.es/centrodedescargas/altaUsuario">Pide una clave gratuita de AEMET OpenData</a>. AEMET te la envía por correo.</li>
+<li>Abre los ajustes de Aura AEMET en la app de Pebble, pega la clave y pulsa Save.</li>
+<li>Elige Aura AEMET en Settings, Weather, Weather provider.</li>
+</ol>
+<p>Las claves caducan cada 3 meses. La página de ajustes del plugin muestra la fecha y avisa una semana antes, así que pide otra y pégala en el mismo sitio. La clave se guarda cifrada en el teléfono.</p>
+<p>El plugin cubre las ubicaciones del tiempo en España y necesita la app de Pebble 2.0.0 o posterior. Las demás ubicaciones siguen con la previsión de Pebble. Es independiente, sin relación con AEMET ni respaldo suyo.</p>
+<h2>AEMET en Sky y Cityscape</h2>
+<p>Estas dos tienen su propio interruptor: activa Use AEMET in Spain en sus ajustes y pega ahí tu clave. Si AEMET no responde, usan Open-Meteo.</p>
+
+</div></div>

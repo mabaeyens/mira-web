@@ -1,0 +1,28 @@
+{{sky_defs}}
+<div class="pband">
+{{sky_inner}}
+  <div class="wrap pbw"><div class="eyebrow">Aura en Pebble · Privacidad</div><h1 class="ph1">Política de privacidad</h1></div>
+</div>
+<div class="wrap page" style="padding-top:34px"><div class="prose3">
+<p class="updated">Última actualización: 28 de diciembre de 2026</p>
+<p class="lead">Esto cubre lo que publico para Pebble: Aura Essential, Aura LCD, Aura Pixel, Aura Sky Weather, Aura Cityscape Weather y el plugin Aura AEMET. No hay ningún servidor mío en medio, ni cuentas ni analítica, y no me llega nada.</p>
+<h2>Permisos y qué sale del teléfono</h2>
+<p>El reloj no tiene internet, así que las peticiones las hace la app de Pebble en tu teléfono.</p>
+<p>Las cinco esferas y apps de Pebble (Essential, LCD, Sky, Cityscape y Pixel) declaran los permisos que usan, y la app de Pebble te pide aprobarlos al instalar.</p>
+<ul>
+            <li><strong>Internet</strong>, hacia <code>api.open-meteo.com</code> para la previsión (las cinco), <code>geocoding-api.open-meteo.com</code> para buscar ciudad en los ajustes (opcional), <code>air-quality-api.open-meteo.com</code> para la calidad del aire (las cinco, opcional) y <code>opendata.aemet.es</code> para la previsión de AEMET en España (Sky y Cityscape, opcional).</li>
+            <li><strong>Ubicación</strong> (opcional): la posición del teléfono, para mostrar el tiempo donde estás; si lo prefieres, elige una ciudad en los ajustes. En Essential, LCD y Pixel, si pones como fuente la misma que la app Weather, lo que va a Open-Meteo es tu primera ubicación de esa app. Las cinco redondean cualquier posición a una ubicación aproximada (dos decimales, alrededor de un kilómetro) antes de enviarla.</li>
+            <li><strong>Salud</strong> (solo Essential y Pixel): lee pasos y pulso en el reloj. Nunca salen de él.</li>
+          </ul>
+<p>Las peticiones de permiso necesitan la app de Pebble 2.0.0 o posterior. La búsqueda de ciudad envía lo que escribes al geocodificador de Open-Meteo. La calidad del aire viene del servicio de vigilancia atmosférica de Copernicus (CAMS) a través de Open-Meteo.</p>
+<h2>Claves de AEMET</h2>
+<p>Sky y Cityscape pueden usar AEMET en España con tu propia clave gratuita. El teléfono envía la clave a <code>opendata.aemet.es</code> para pedir la previsión, y la clave se queda en los ajustes de la app en el teléfono.</p>
+<p>Aura AEMET, el plugin proveedor del tiempo, pide Internet a <code>opendata.aemet.es</code> y la ubicación. Toma tus ubicaciones del tiempo de Pebble, busca en el teléfono el municipio más cercano y envía a AEMET el código de ese municipio con tu propia clave de API, no tus coordenadas. La clave se guarda cifrada en el teléfono.</p>
+<h2>Qué se queda en tus dispositivos</h2>
+<p>Los ajustes se guardan en el teléfono y el reloj, y el teléfono conserva las previsiones recientes para no pedirlas cada vez. Los pasos y el pulso se leen en el reloj y nunca salen de él. Al desinstalar se borra lo que la esfera o la app guardaba.</p>
+<h2>Servicios que reciben peticiones</h2>
+<p>Open-Meteo y AEMET reciben las peticiones de arriba, con tu dirección IP como en cualquier petición web, y las tratan según sus condiciones. La app y la tienda de Pebble no son mías.</p>
+<h2>Contacto</h2>
+<p>Escríbeme a <a href="mailto:pebble@askmira.es">pebble@askmira.es</a>. La política de las apps de iPhone, iPad y Android está en la <a href="{{url:aura-privacy}}">página de privacidad de Aura</a>.</p>
+
+</div></div>

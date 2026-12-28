@@ -1,0 +1,36 @@
+{{sky_defs}}
+<div class="pband">
+{{sky_inner}}
+  <div class="wrap pbw"><div class="eyebrow">Aura on Pebble · Support</div><h1 class="ph1">Help and support</h1></div>
+</div>
+<div class="wrap page" style="padding-top:34px"><div class="prose3">
+<p>Help with my Pebble faces, watchapps and the Aura AEMET plugin. What each one does is on the <a href="{{url:aura-pebble}}">Pebble page</a>.</p>
+<h2>Report a bug or ask a question</h2>
+<p>Email me at <a href="mailto:pebble@askmira.es">pebble@askmira.es</a>, or open an issue on GitHub: <a href="https://github.com/mabaeyens/aura-pixel/issues">Aura Pixel</a>, or <a href="https://github.com/mabaeyens/aura-pebble/issues">everything else</a>.</p>
+<p>Tell me your watch model, your phone and Pebble app version, which face or app it is and its version, the weather source you picked, and what you expected to see.</p>
+<h2>Which permissions does the Pebble app ask for?</h2>
+<ul>
+<li><strong>Internet</strong>: Open-Meteo for the forecast, plus, as optional ones, its city search and its air quality service. Sky and Cityscape can also use AEMET, and the Aura AEMET plugin only talks to AEMET.</li>
+<li><strong>Location</strong>: optional in the faces and watchapps, needed by the AEMET plugin.</li>
+<li><strong>Health</strong> (Essential and Pixel only, optional): steps and heart rate, read on the watch and never sent anywhere.</li>
+</ul>
+<p>The prompts need the Pebble app 2.0.0 or later. The details are in the <a href="{{url:aura-pebble-privacy}}">privacy policy</a>.</p>
+<h2>Can I use a face without sharing my location?</h2>
+<p>Yes. Search for a city in the face's settings and save. Picking a city turns off the phone location switch, and the weather is then for that city.</p>
+<h2>What does Same as the Weather app do?</h2>
+<p>It is a weather Source choice in Essential, LCD and Pixel. The temperature and sky then come from the weather provider set on your watch, such as <a href="https://apps.repebble.com/bd45eabbb9874367905eaed4">Aura AEMET</a>, for your first weather location. Open-Meteo fills in what the provider doesn't have, for the same place. If the provider has nothing for it, the face uses Open-Meteo with its own location.</p>
+<h2>I picked a city, but the weather is for somewhere else</h2>
+<p>Check that the phone location switch is off in the face's settings, and save.</p>
+<p>With Same as the Weather app, it depends on your first weather location. If that is your current position, your picked city wins and Open-Meteo is used. If it is a saved place, the face shows that place, so change it in the Weather settings or switch the source back.</p>
+<h2>Getting an AEMET key for the Aura AEMET plugin</h2>
+<ol>
+<li><a href="https://opendata.aemet.es/centrodedescargas/altaUsuario">Request a free AEMET OpenData key</a>. AEMET emails it to you.</li>
+<li>Open the Aura AEMET settings in the Pebble app, paste the key and press Save.</li>
+<li>Choose Aura AEMET under Settings, Weather, Weather provider.</li>
+</ol>
+<p>Keys expire every 3 months. The plugin's settings page shows the date and warns a week before, so request a new one and paste it in the same place. The key is stored encrypted on the phone.</p>
+<p>The plugin covers weather locations in Spain and needs the Pebble app 2.0.0 or later. Other locations keep Pebble's own forecast. It is independent, not affiliated with or endorsed by AEMET.</p>
+<h2>AEMET in Sky and Cityscape</h2>
+<p>These two have their own switch: turn on Use AEMET in Spain in their settings and paste your key there. If AEMET doesn't answer, they use Open-Meteo.</p>
+
+</div></div>

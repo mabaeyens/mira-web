@@ -58,6 +58,8 @@ PAGES = {
     "aura-pebble": {"en": "/aura/pebble/", "es": "/es/aura/pebble/"},
     "aura-privacy": {"en": "/aura/privacy/", "es": "/aura/privacidad/"},
     "aura-support": {"en": "/aura/support/", "es": "/aura/soporte/"},
+    "aura-pebble-privacy": {"en": "/aura/pebble/privacy/", "es": "/es/aura/pebble/privacidad/"},
+    "aura-pebble-support": {"en": "/aura/pebble/support/", "es": "/es/aura/pebble/soporte/"},
 }
 
 # Per-page metadata. css: stylesheet under /assets/. current: nav item to mark.
@@ -145,6 +147,18 @@ for _app, _acc, _name in (("mira", "#9A6A12", "Mira"), ("vera", "#17787D", "Vera
         (f"{_name}: ayuda y soporte", _ss))
     for _k in (_app + "-privacy", _app + "-support"):
         META[_k]["current"] = None
+for _k, _en, _es in (
+    ("aura-pebble-privacy",
+     ("Aura on Pebble: privacy policy", "What my Pebble faces, watchapps and the AEMET plugin send, and what stays on your phone and watch."),
+     ("Aura en Pebble: política de privacidad", "Qué envían mis esferas, watchapps y el plugin de AEMET, y qué se queda en tu teléfono y tu reloj.")),
+    ("aura-pebble-support",
+     ("Aura on Pebble: help and support", "Permissions, weather sources, the AEMET key and how to report a bug in my Pebble faces."),
+     ("Aura en Pebble: ayuda y soporte", "Permisos, fuentes del tiempo, la clave de AEMET y cómo avisar de un fallo en mis esferas de Pebble."))):
+    META[_k] = app_meta("aura", "#1F66B8", _en, _es)
+    META[_k]["current"] = None
+# These three link their own privacy and support pages in the footer.
+for _k in ("aura-pebble", "aura-pebble-privacy", "aura-pebble-support"):
+    META[_k]["app"] = "aura-pebble"
 
 UI = {
     "en": {
