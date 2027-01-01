@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aura en Pebble: ayuda y soporte</title>
-<meta name="description" content="Permisos, fuentes del tiempo, la clave de AEMET y cómo avisar de un fallo en mis esferas de Pebble.">
+<meta name="description" content="Permisos, fuentes del tiempo, la clave opcional de AEMET y cómo avisar de un fallo en mis esferas de Pebble.">
 <link rel="canonical" href="https://askmira.es/es/aura/pebble/soporte/">
 <link rel="alternate" hreflang="en" href="https://askmira.es/aura/pebble/support/"><link rel="alternate" hreflang="es" href="https://askmira.es/es/aura/pebble/soporte/"><link rel="alternate" hreflang="x-default" href="https://askmira.es/aura/pebble/support/">
 <meta property="og:title" content="Aura en Pebble: ayuda y soporte">
-<meta property="og:description" content="Permisos, fuentes del tiempo, la clave de AEMET y cómo avisar de un fallo en mis esferas de Pebble.">
+<meta property="og:description" content="Permisos, fuentes del tiempo, la clave opcional de AEMET y cómo avisar de un fallo en mis esferas de Pebble.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://askmira.es/es/aura/pebble/soporte/">
 <meta property="og:locale" content="es_ES">
@@ -121,7 +121,7 @@
 <p>Dime tu modelo de reloj, tu teléfono y la versión de la app de Pebble, qué esfera o app es y su versión, la fuente del tiempo elegida y qué esperabas ver.</p>
 <h2>¿Qué permisos pide la app de Pebble?</h2>
 <ul>
-<li><strong>Internet</strong>: Open-Meteo para la previsión y, como opcionales, su búsqueda de ciudad y su servicio de calidad del aire. Sky y Cityscape también pueden usar AEMET, y el plugin Aura AEMET solo habla con AEMET.</li>
+<li><strong>Internet</strong>: Open-Meteo para la previsión y, como opcionales, su búsqueda de ciudad y su servicio de calidad del aire. Sky y Cityscape también pueden usar AEMET (opcional), y el plugin Aura AEMET solo habla con AEMET: <code>www.aemet.es</code>, y <code>opendata.aemet.es</code> como opcional.</li>
 <li><strong>Ubicación</strong>: opcional en las esferas y watchapps, necesaria para el plugin de AEMET.</li>
 <li><strong>Salud</strong> (solo Essential y Pixel, opcional): pasos y pulso, que se leen en el reloj y no se envían a ningún sitio.</li>
 </ul>
@@ -133,16 +133,18 @@
 <h2>Elegí una ciudad, pero el tiempo es de otro sitio</h2>
 <p>Comprueba que el interruptor de la ubicación del teléfono está desactivado en los ajustes de la esfera, y guarda.</p>
 <p>Con Same as the Weather app, depende de tu primera ubicación del tiempo. Si es tu posición actual, gana la ciudad elegida y se usa Open-Meteo. Si es un lugar guardado, la esfera muestra ese lugar, así que cámbialo en los ajustes de Weather o vuelve a cambiar la fuente.</p>
-<h2>Conseguir una clave de AEMET para el plugin Aura AEMET</h2>
+<h2>Configurar el plugin Aura AEMET</h2>
+<p>Elige Aura AEMET en Settings, Weather, Weather provider. Lee la previsión de la web de AEMET, así que no necesitas clave.</p>
+<p>El plugin cubre las ubicaciones del tiempo en España y necesita la app de Pebble 2.0.0 o posterior. Las demás ubicaciones siguen con la previsión de Pebble. Fuente: AEMET. Es independiente, sin relación con AEMET ni respaldo suyo.</p>
+<h2>Añadir una clave de AEMET (opcional)</h2>
+<p>La clave solo sirve de respaldo para cuando la web de AEMET no responde.</p>
 <ol>
 <li><a href="https://opendata.aemet.es/centrodedescargas/altaUsuario">Pide una clave gratuita de AEMET OpenData</a>. AEMET te la envía por correo.</li>
 <li>Abre los ajustes de Aura AEMET en la app de Pebble, pega la clave y pulsa Save.</li>
-<li>Elige Aura AEMET en Settings, Weather, Weather provider.</li>
 </ol>
-<p>Las claves caducan cada 3 meses. La página de ajustes del plugin muestra la fecha y avisa una semana antes, así que pide otra y pégala en el mismo sitio. La clave se guarda cifrada en el teléfono.</p>
-<p>El plugin cubre las ubicaciones del tiempo en España y necesita la app de Pebble 2.0.0 o posterior. Las demás ubicaciones siguen con la previsión de Pebble. Es independiente, sin relación con AEMET ni respaldo suyo.</p>
+<p>Las claves caducan cada 3 meses. La página de ajustes del plugin muestra la fecha y avisa una semana antes, así que pide otra y pégala en el mismo sitio. La clave se guarda cifrada en el teléfono y solo se envía a <code>opendata.aemet.es</code>.</p>
 <h2>AEMET en Sky y Cityscape</h2>
-<p>Estas dos tienen su propio interruptor: activa Use AEMET in Spain en sus ajustes y pega ahí tu clave. Si AEMET no responde, usan Open-Meteo.</p>
+<p>Estas dos tienen su propio interruptor: activa Use AEMET in Spain en sus ajustes. No hace falta clave, y puedes pegar una ahí como respaldo. Si AEMET no responde, usan Open-Meteo.</p>
 
 </div></div>
 

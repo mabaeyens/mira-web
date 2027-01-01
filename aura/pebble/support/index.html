@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aura on Pebble: help and support</title>
-<meta name="description" content="Permissions, weather sources, the AEMET key and how to report a bug in my Pebble faces.">
+<meta name="description" content="Permissions, weather sources, the optional AEMET key and how to report a bug in my Pebble faces.">
 <link rel="canonical" href="https://askmira.es/aura/pebble/support/">
 <link rel="alternate" hreflang="en" href="https://askmira.es/aura/pebble/support/"><link rel="alternate" hreflang="es" href="https://askmira.es/es/aura/pebble/soporte/"><link rel="alternate" hreflang="x-default" href="https://askmira.es/aura/pebble/support/">
 <meta property="og:title" content="Aura on Pebble: help and support">
-<meta property="og:description" content="Permissions, weather sources, the AEMET key and how to report a bug in my Pebble faces.">
+<meta property="og:description" content="Permissions, weather sources, the optional AEMET key and how to report a bug in my Pebble faces.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://askmira.es/aura/pebble/support/">
 <meta property="og:locale" content="en_US">
@@ -121,7 +121,7 @@
 <p>Tell me your watch model, your phone and Pebble app version, which face or app it is and its version, the weather source you picked, and what you expected to see.</p>
 <h2>Which permissions does the Pebble app ask for?</h2>
 <ul>
-<li><strong>Internet</strong>: Open-Meteo for the forecast, plus, as optional ones, its city search and its air quality service. Sky and Cityscape can also use AEMET, and the Aura AEMET plugin only talks to AEMET.</li>
+<li><strong>Internet</strong>: Open-Meteo for the forecast, plus, as optional ones, its city search and its air quality service. Sky and Cityscape can also use AEMET (optional), and the Aura AEMET plugin only talks to AEMET: <code>www.aemet.es</code>, plus <code>opendata.aemet.es</code> as an optional one.</li>
 <li><strong>Location</strong>: optional in the faces and watchapps, needed by the AEMET plugin.</li>
 <li><strong>Health</strong> (Essential and Pixel only, optional): steps and heart rate, read on the watch and never sent anywhere.</li>
 </ul>
@@ -133,16 +133,18 @@
 <h2>I picked a city, but the weather is for somewhere else</h2>
 <p>Check that the phone location switch is off in the face's settings, and save.</p>
 <p>With Same as the Weather app, it depends on your first weather location. If that is your current position, your picked city wins and Open-Meteo is used. If it is a saved place, the face shows that place, so change it in the Weather settings or switch the source back.</p>
-<h2>Getting an AEMET key for the Aura AEMET plugin</h2>
+<h2>Setting up the Aura AEMET plugin</h2>
+<p>Choose Aura AEMET under Settings, Weather, Weather provider. It reads the forecast from AEMET's website, so you don't need a key.</p>
+<p>The plugin covers weather locations in Spain and needs the Pebble app 2.0.0 or later. Other locations keep Pebble's own forecast. Source: AEMET. It is independent, not affiliated with or endorsed by AEMET.</p>
+<h2>Adding an AEMET key (optional)</h2>
+<p>A key is only a backup for when AEMET's website doesn't answer.</p>
 <ol>
 <li><a href="https://opendata.aemet.es/centrodedescargas/altaUsuario">Request a free AEMET OpenData key</a>. AEMET emails it to you.</li>
 <li>Open the Aura AEMET settings in the Pebble app, paste the key and press Save.</li>
-<li>Choose Aura AEMET under Settings, Weather, Weather provider.</li>
 </ol>
-<p>Keys expire every 3 months. The plugin's settings page shows the date and warns a week before, so request a new one and paste it in the same place. The key is stored encrypted on the phone.</p>
-<p>The plugin covers weather locations in Spain and needs the Pebble app 2.0.0 or later. Other locations keep Pebble's own forecast. It is independent, not affiliated with or endorsed by AEMET.</p>
+<p>Keys expire every 3 months. The plugin's settings page shows the date and warns a week before, so request a new one and paste it in the same place. The key is stored encrypted on the phone and sent only to <code>opendata.aemet.es</code>.</p>
 <h2>AEMET in Sky and Cityscape</h2>
-<p>These two have their own switch: turn on Use AEMET in Spain in their settings and paste your key there. If AEMET doesn't answer, they use Open-Meteo.</p>
+<p>These two have their own switch: turn on Use AEMET in Spain in their settings. No key is needed, and you can paste one there as a backup. If AEMET doesn't answer, they use Open-Meteo.</p>
 
 </div></div>
 

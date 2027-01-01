@@ -152,8 +152,8 @@ for _k, _en, _es in (
      ("Aura on Pebble: privacy policy", "What my Pebble faces, watchapps and the AEMET plugin send, and what stays on your phone and watch."),
      ("Aura en Pebble: política de privacidad", "Qué envían mis esferas, watchapps y el plugin de AEMET, y qué se queda en tu teléfono y tu reloj.")),
     ("aura-pebble-support",
-     ("Aura on Pebble: help and support", "Permissions, weather sources, the AEMET key and how to report a bug in my Pebble faces."),
-     ("Aura en Pebble: ayuda y soporte", "Permisos, fuentes del tiempo, la clave de AEMET y cómo avisar de un fallo en mis esferas de Pebble."))):
+     ("Aura on Pebble: help and support", "Permissions, weather sources, the optional AEMET key and how to report a bug in my Pebble faces."),
+     ("Aura en Pebble: ayuda y soporte", "Permisos, fuentes del tiempo, la clave opcional de AEMET y cómo avisar de un fallo en mis esferas de Pebble."))):
     META[_k] = app_meta("aura", "#1F66B8", _en, _es)
     META[_k]["current"] = None
 # These three link their own privacy and support pages in the footer.

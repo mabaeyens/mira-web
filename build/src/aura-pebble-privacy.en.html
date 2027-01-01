@@ -4,20 +4,21 @@
   <div class="wrap pbw"><div class="eyebrow">Aura on Pebble · Privacy</div><h1 class="ph1">Privacy policy</h1></div>
 </div>
 <div class="wrap page" style="padding-top:34px"><div class="prose3">
-<p class="updated">Last updated: 28 December 2026</p>
+<p class="updated">Last updated: 1 January 2027</p>
 <p class="lead">This covers what I publish for Pebble: Aura Essential, Aura LCD, Aura Pixel, Aura Sky Weather, Aura Cityscape Weather and the Aura AEMET plugin. I have no server in the middle, no accounts and no analytics, and nothing reaches me.</p>
 <h2>Permissions and what leaves the phone</h2>
 <p>The watch has no internet, so the requests are made by the Pebble app on your phone.</p>
 <p>The five Pebble faces and watchapps (Essential, LCD, Sky, Cityscape and Pixel) declare the permissions they use, and the Pebble app asks you to approve them when you install.</p>
 <ul>
-            <li><strong>Internet</strong>, to <code>api.open-meteo.com</code> for the forecast (all five), <code>geocoding-api.open-meteo.com</code> for city search in the settings (optional), <code>air-quality-api.open-meteo.com</code> for air quality (all five, optional), and <code>opendata.aemet.es</code> for the AEMET forecast in Spain (Sky and Cityscape, optional).</li>
+            <li><strong>Internet</strong>, to <code>api.open-meteo.com</code> for the forecast (all five), <code>geocoding-api.open-meteo.com</code> for city search in the settings (optional), <code>air-quality-api.open-meteo.com</code> for air quality (all five, optional), and, for the AEMET forecast in Spain, <code>www.aemet.es</code> and <code>opendata.aemet.es</code> (Sky and Cityscape, optional).</li>
             <li><strong>Location</strong> (optional): your phone's position, to show the weather where you are, or pick a city in the settings instead. In Essential, LCD and Pixel, if you set the source to Same as the Weather app, it is your first Weather app location that goes to Open-Meteo. All five round any position to a coarse location (two decimals, about a kilometre) before sending it.</li>
             <li><strong>Health</strong> (Essential and Pixel only): reads steps and heart rate on the watch. They never leave it.</li>
           </ul>
 <p>The permission prompts need the Pebble app 2.0.0 or later. City search sends the text you type to Open-Meteo's geocoder. Air quality comes from the Copernicus Atmosphere Monitoring Service (CAMS) through Open-Meteo.</p>
-<h2>AEMET keys</h2>
-<p>Sky and Cityscape can use AEMET in Spain with your own free key. The phone sends the key to <code>opendata.aemet.es</code> to get the forecast, and it stays in the app's settings on the phone.</p>
-<p>Aura AEMET, the weather provider plugin, asks for Internet to <code>opendata.aemet.es</code> and for location. It takes your Pebble weather locations, finds the nearest municipality on the phone, and sends AEMET that municipality's code with your own API key, not your coordinates. The key is stored encrypted on the phone.</p>
+<h2>AEMET</h2>
+<p>Sky and Cityscape have AEMET off by default. If you turn on Use AEMET in Spain and the location is in Spain, the phone reads the forecast from the XML files on <code>www.aemet.es</code>. No key is needed. The request carries the code of the nearest municipality, which is found on the phone. Otherwise they use Open-Meteo.</p>
+<p>Aura AEMET, the weather provider plugin, asks for location and for Internet to <code>www.aemet.es</code>, with <code>opendata.aemet.es</code> as an optional one. It takes your Pebble weather locations, finds the nearest municipality on the phone, and asks <code>www.aemet.es</code> for that municipality's forecast by its code, not your coordinates.</p>
+<p>A free AEMET OpenData key is optional, only a backup for when the website doesn't answer. It is sent only to <code>opendata.aemet.es</code>, never to <code>www.aemet.es</code>, and it stays on the phone: in encrypted storage for the plugin, and in the app's settings for Sky and Cityscape. Source: AEMET. I am independent and not affiliated with AEMET.</p>
 <h2>What stays on your devices</h2>
 <p>Settings are stored on the phone and the watch, and the phone keeps recent forecasts so it doesn't ask again each time. Steps and heart rate are read on the watch and never leave it. Uninstalling removes what a face or app stored.</p>
 <h2>Services that receive requests</h2>

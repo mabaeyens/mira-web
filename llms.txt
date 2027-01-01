@@ -41,4 +41,4 @@ Links below are to the English pages. Every page also exists in Spanish, startin
 - [Aura: privacy policy](https://askmira.es/aura/privacy/): What Aura sends, to which weather and news services, and what stays on your device.
 - [Aura: help and support](https://askmira.es/aura/support/): Help with Aura: email me, get your free AEMET key and read the common questions.
 - [Aura on Pebble: privacy policy](https://askmira.es/aura/pebble/privacy/): What my Pebble faces, watchapps and the AEMET plugin send, and what stays on your phone and watch.
-- [Aura on Pebble: help and support](https://askmira.es/aura/pebble/support/): Permissions, weather sources, the AEMET key and how to report a bug in my Pebble faces.
+- [Aura on Pebble: help and support](https://askmira.es/aura/pebble/support/): Permissions, weather sources, the optional AEMET key and how to report a bug in my Pebble faces.
